@@ -83,7 +83,8 @@ function render(){
  main.innerHTML=`<div class="row">${back}<small>${index+1} из ${items.length}</small></div>
  <article class="panel"><div class="label">${x.options?'Тест':'Развёрнутый ответ'} · ${sections[x.group]}</div><h2>${x.q}</h2><div id="form"></div><div id="feedback" aria-live="polite"></div></article>`
  const form=document.querySelector('#form'),feedback=document.querySelector('#feedback')
- const points='<ol>'+c.points.map(p=>'<li>'+p+'</li>').join('')+'</ol><small>Лекция '+c.ref+'</small>'
+ const outline='<ol>'+c.points.map(p=>'<li>'+p+'</li>').join('')+'</ol>'
+ const source='<small>Лекция '+c.ref+'</small>'
  const advance='<button class="primary" onclick="next()">'+(index===items.length-1?'Итоги':'Дальше →')+'</button>'
  if(x.options){
   let right
@@ -97,7 +98,7 @@ function render(){
     for(const el of form.children)el.disabled=true
     if(!ok)b.classList.add('bad')
     right.classList.add('good')
-    feedback.innerHTML='<p><b>'+(ok?'Верно!':'Верный ответ — '+x.options[0])+'</b></p><details><summary>Разбор темы</summary>'+points+'</details>'+advance
+    feedback.innerHTML='<p><b>'+(ok?'Верно!':'Верный ответ — '+x.options[0])+'</b></p><p>'+x.why+'</p>'+source+'<details><summary>Разбор темы</summary>'+outline+'</details>'+advance
     feedback.scrollIntoView({block:'nearest'})
    }
    form.append(b)
@@ -110,7 +111,7 @@ function render(){
   field.oninput=()=>{data['draft'+x.id]=field.value;save()}
   form.querySelector('button').onclick=e=>{
    e.target.hidden=true
-   feedback.innerHTML='<h2>План ответа</h2>'+points+'<div class="actions"><button onclick="mark(false);next()">Повторить</button><button class="primary" onclick="mark(true);next()">Знаю ✓</button></div>'
+   feedback.innerHTML='<h2>План ответа</h2>'+outline+source+'<div class="actions"><button onclick="mark(false);next()">Повторить</button><button class="primary" onclick="mark(true);next()">Знаю ✓</button></div>'
    feedback.scrollIntoView({block:'nearest'})
   }
  }

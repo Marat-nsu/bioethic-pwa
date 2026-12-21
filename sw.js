@@ -1,4 +1,4 @@
-const version='bioethic-v1'
+const version='bioethic-v2'
 self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['./','index.html','app.js','course.js','manifest.webmanifest','192.png','512.png'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bioethic-')&&k!==version).map(k=>caches.delete(k)))).then(()=>clients.claim()))
 self.onfetch=e=>{
